@@ -1,1868 +1,389 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>问对教育｜为学校立魂的教育设计智库</title>
-  <meta name="description" content="问对教育智库，深耕学校文化顶层设计、教育品牌、空间场景与办学咨询，以为学校立魂为使命，让每个设计都成就一所好学校。">
-  <link rel="icon" href="assets/logo-gray.png">
-  <style>
-    :root {
-      --ink: #111315;
-      --ink-2: #202326;
-      --ink-3: #3a3e42;
-      --paper: #f5efe5;
-      --paper-2: #ebe2d4;
-      --white: #ffffff;
-      --red: #963331;
-      --red-2: #6d201d;
-      --gold: #d9bd82;
-      --blue: #1b6fb7;
-      --green: #4f8b77;
-      --line-dark: rgba(255,255,255,.16);
-      --line-light: rgba(17,19,21,.12);
-      --shadow: 0 24px 70px rgba(17,19,21,.14);
-      --serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
-      --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 16px;
-      line-height: 1.75;
-      letter-spacing: 0;
-      overflow-x: hidden;
-      text-rendering: optimizeLegibility;
-    }
-
-    ::selection {
-      background: var(--red);
-      color: var(--white);
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    .skip-link {
-      position: fixed;
-      top: -80px;
-      left: 16px;
-      z-index: 999;
-      background: var(--ink);
-      color: var(--white);
-      padding: 10px 14px;
-      border-radius: 4px;
-      transition: top .2s ease;
-    }
-
-    .skip-link:focus {
-      top: 16px;
-    }
-
-    .site-nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 5.6vw;
-      color: var(--white);
-      transition: background .3s ease, color .3s ease, box-shadow .3s ease, min-height .3s ease, padding .3s ease;
-    }
-
-    .site-nav.is-scrolled {
-      min-height: 66px;
-      padding-top: 12px;
-      padding-bottom: 12px;
-      background: rgba(245,239,229,.92);
-      color: var(--ink);
-      box-shadow: 0 1px 0 var(--line-light);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    .brand-mark {
-      width: 44px;
-      height: 44px;
-      border: 1px solid currentColor;
-      border-radius: 4px;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      flex: 0 0 auto;
-    }
-
-    .brand-mark img {
-      width: 31px;
-      height: auto;
-      transform: scale(1.9);
-      transform-origin: center;
-    }
-
-    .brand-text {
-      display: grid;
-      line-height: 1.1;
-      white-space: nowrap;
-    }
-
-    .brand-text strong {
-      font-family: var(--serif);
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .brand-text span {
-      color: currentColor;
-      opacity: .64;
-      font-size: 11px;
-      line-height: 1.45;
-      text-transform: uppercase;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      font-size: 14px;
-    }
-
-    .nav-links a {
-      position: relative;
-      opacity: .82;
-      transition: opacity .2s ease;
-    }
-
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -9px;
-      height: 2px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform .2s ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a:focus-visible {
-      opacity: 1;
-    }
-
-    .nav-links a:hover::after,
-    .nav-links a:focus-visible::after {
-      transform: scaleX(1);
-    }
-
-    .nav-toggle {
-      display: none;
-      width: 44px;
-      height: 44px;
-      border: 1px solid currentColor;
-      border-radius: 4px;
-      background: transparent;
-      color: currentColor;
-      cursor: pointer;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .nav-toggle span,
-    .nav-toggle span::before,
-    .nav-toggle span::after {
-      display: block;
-      width: 20px;
-      height: 2px;
-      background: currentColor;
-      border-radius: 2px;
-      transition: transform .2s ease, opacity .2s ease;
-    }
-
-    .nav-toggle span {
-      position: relative;
-    }
-
-    .nav-toggle span::before,
-    .nav-toggle span::after {
-      content: "";
-      position: absolute;
-      left: 0;
-    }
-
-    .nav-toggle span::before {
-      top: -7px;
-    }
-
-    .nav-toggle span::after {
-      top: 7px;
-    }
-
-    body.menu-open .nav-toggle span {
-      background: transparent;
-    }
-
-    body.menu-open .nav-toggle span::before {
-      transform: translateY(7px) rotate(45deg);
-    }
-
-    body.menu-open .nav-toggle span::after {
-      transform: translateY(-7px) rotate(-45deg);
-    }
-
-    .hero {
-      position: relative;
-      min-height: 92svh;
-      display: grid;
-      align-items: end;
-      isolation: isolate;
-      overflow: hidden;
-      color: var(--white);
-      background: var(--ink);
-    }
-
-    .hero-media {
-      position: absolute;
-      inset: 0;
-      z-index: -2;
-    }
-
-    .hero-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      filter: saturate(.95) contrast(1.04);
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background:
-        linear-gradient(90deg, rgba(17,19,21,.88) 0%, rgba(17,19,21,.66) 38%, rgba(17,19,21,.20) 74%),
-        linear-gradient(0deg, rgba(17,19,21,.58) 0%, rgba(17,19,21,.08) 52%);
-    }
-
-    .hero-inner {
-      width: min(1220px, 88vw);
-      margin: 0 auto;
-      padding: 132px 0 72px;
-      display: grid;
-      grid-template-columns: minmax(0, 720px) minmax(220px, 340px);
-      gap: 56px;
-      align-items: end;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 24px;
-      color: var(--gold);
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 42px;
-      height: 1px;
-      background: currentColor;
-      opacity: .9;
-    }
-
-    .hero h1 {
-      font-family: var(--serif);
-      font-size: 104px;
-      line-height: 1.04;
-      font-weight: 800;
-    }
-
-    .hero-copy {
-      max-width: 640px;
-      margin-top: 28px;
-      color: rgba(255,255,255,.82);
-      font-size: 18px;
-    }
-
-    .hero-copy strong {
-      color: var(--white);
-      font-weight: 600;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 34px;
-    }
-
-    .btn {
-      min-height: 48px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 13px 22px;
-      border: 1px solid transparent;
-      border-radius: 4px;
-      font-size: 15px;
-      font-weight: 600;
-      transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
-    }
-
-    .btn:hover,
-    .btn:focus-visible {
-      transform: translateY(-2px);
-    }
-
-    .btn-primary {
-      background: var(--white);
-      color: var(--ink);
-    }
-
-    .btn-primary:hover,
-    .btn-primary:focus-visible {
-      background: var(--gold);
-      color: var(--ink);
-    }
-
-    .btn-ghost {
-      color: var(--white);
-      border-color: rgba(255,255,255,.42);
-      background: rgba(255,255,255,.06);
-    }
-
-    .btn-ghost:hover,
-    .btn-ghost:focus-visible {
-      border-color: var(--white);
-      background: rgba(255,255,255,.14);
-    }
-
-    .hero-panel {
-      border-top: 1px solid var(--line-dark);
-      border-bottom: 1px solid var(--line-dark);
-      padding: 28px 0;
-      display: grid;
-      gap: 22px;
-    }
-
-    .hero-panel img {
-      width: 168px;
-      height: auto;
-      opacity: .92;
-    }
-
-    .hero-panel p {
-      color: rgba(255,255,255,.76);
-      font-size: 15px;
-    }
-
-    .hero-note {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 14px;
-      align-items: start;
-      color: rgba(255,255,255,.82);
-      font-size: 14px;
-    }
-
-    .hero-note b {
-      color: var(--gold);
-      font-size: 32px;
-      line-height: 1;
-      font-weight: 700;
-    }
-
-    .stats-band {
-      background: var(--ink);
-      color: var(--white);
-      border-top: 1px solid var(--line-dark);
-    }
-
-    .stats-grid {
-      width: min(1220px, 88vw);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-left: 1px solid var(--line-dark);
-    }
-
-    .stat {
-      min-height: 142px;
-      padding: 28px 24px;
-      border-right: 1px solid var(--line-dark);
-      display: grid;
-      align-content: center;
-      gap: 6px;
-    }
-
-    .stat strong {
-      color: var(--gold);
-      font-family: var(--serif);
-      font-size: 42px;
-      line-height: 1;
-    }
-
-    .stat span {
-      color: rgba(255,255,255,.68);
-      font-size: 14px;
-    }
-
-    .section {
-      padding: 112px 0;
-    }
-
-    .section-dark {
-      background: var(--ink);
-      color: var(--white);
-    }
-
-    .section-red {
-      background: var(--red-2);
-      color: var(--white);
-    }
-
-    .section-light {
-      background: var(--paper-2);
-    }
-
-    .wrap {
-      width: min(1220px, 88vw);
-      margin: 0 auto;
-    }
-
-    .section-head {
-      display: grid;
-      grid-template-columns: minmax(0, 650px) minmax(280px, 440px);
-      justify-content: space-between;
-      gap: 56px;
-      align-items: end;
-      margin-bottom: 54px;
-    }
-
-    .section-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-      color: var(--red);
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .section-dark .section-kicker,
-    .section-red .section-kicker {
-      color: var(--gold);
-    }
-
-    .section-kicker::before {
-      content: "";
-      width: 38px;
-      height: 1px;
-      background: currentColor;
-    }
-
-    .section-title {
-      font-family: var(--serif);
-      font-size: 52px;
-      line-height: 1.18;
-      font-weight: 800;
-    }
-
-    .section-intro {
-      color: var(--ink-3);
-      font-size: 17px;
-    }
-
-    .section-dark .section-intro,
-    .section-red .section-intro {
-      color: rgba(255,255,255,.72);
-    }
-
-    .belief-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(320px, 460px);
-      gap: 56px;
-      align-items: start;
-    }
-
-    .belief-copy {
-      display: grid;
-      gap: 24px;
-    }
-
-    .lead {
-      font-family: var(--serif);
-      font-size: 30px;
-      line-height: 1.72;
-      font-weight: 700;
-    }
-
-    .lead em {
-      color: var(--red);
-      font-style: normal;
-    }
-
-    .body-text {
-      color: var(--ink-3);
-      font-size: 17px;
-    }
-
-    .principles {
-      display: grid;
-      gap: 12px;
-    }
-
-    .principle {
-      min-height: 118px;
-      background: rgba(255,255,255,.58);
-      border: 1px solid var(--line-light);
-      border-radius: 8px;
-      padding: 24px;
-      display: grid;
-      align-content: center;
-      transition: transform .2s ease, background .2s ease;
-    }
-
-    .principle:hover {
-      transform: translateY(-3px);
-      background: var(--white);
-    }
-
-    .principle small {
-      color: var(--red);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .principle strong {
-      margin-top: 6px;
-      font-family: var(--serif);
-      font-size: 22px;
-      line-height: 1.48;
-    }
-
-    .three-good {
-      margin-top: 64px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--line-light);
-      border: 1px solid var(--line-light);
-    }
-
-    .good-item {
-      background: var(--paper);
-      padding: 36px;
-      min-height: 230px;
-      display: grid;
-      align-content: start;
-      gap: 18px;
-    }
-
-    .good-item:nth-child(2) {
-      border-top: 5px solid var(--blue);
-    }
-
-    .good-item:nth-child(1) {
-      border-top: 5px solid var(--red);
-    }
-
-    .good-item:nth-child(3) {
-      border-top: 5px solid var(--green);
-    }
-
-    .good-item b {
-      font-family: var(--serif);
-      font-size: 28px;
-      line-height: 1.2;
-    }
-
-    .good-item p {
-      color: var(--ink-3);
-      font-size: 15px;
-    }
-
-    .service-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .service-card {
-      min-height: 420px;
-      border: 1px solid var(--line-light);
-      border-radius: 8px;
-      background: var(--white);
-      padding: 34px;
-      display: grid;
-      grid-template-rows: auto auto 1fr;
-      gap: 18px;
-      box-shadow: 0 14px 40px rgba(17,19,21,.06);
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-
-    .service-card:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow);
-    }
-
-    .service-index {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      color: var(--white);
-      background: var(--ink);
-      font-weight: 700;
-    }
-
-    .service-card:nth-child(1) .service-index {
-      background: var(--red);
-    }
-
-    .service-card:nth-child(2) .service-index {
-      background: var(--blue);
-    }
-
-    .service-card:nth-child(3) .service-index {
-      background: var(--green);
-    }
-
-    .service-card h3 {
-      font-family: var(--serif);
-      font-size: 29px;
-      line-height: 1.2;
-    }
-
-    .service-card p {
-      color: var(--ink-3);
-      font-size: 15px;
-    }
-
-    .service-card ul {
-      align-self: end;
-      list-style: none;
-      border-top: 1px solid var(--line-light);
-    }
-
-    .service-card li {
-      padding: 12px 0;
-      border-bottom: 1px solid var(--line-light);
-      color: var(--ink-2);
-      font-size: 15px;
-    }
-
-    .method-layout {
-      display: grid;
-      grid-template-columns: minmax(320px, 460px) minmax(0, 1fr);
-      gap: 56px;
-      align-items: start;
-    }
-
-    .method-sticky {
-      position: sticky;
-      top: 96px;
-    }
-
-    .method-sticky img {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      border-radius: 8px;
-      box-shadow: var(--shadow);
-    }
-
-    .method-list {
-      display: grid;
-      gap: 1px;
-      background: var(--line-dark);
-      border: 1px solid var(--line-dark);
-    }
-
-    .method-item {
-      background: var(--ink);
-      padding: 34px;
-      display: grid;
-      grid-template-columns: 76px minmax(0, 1fr);
-      gap: 26px;
-      align-items: start;
-    }
-
-    .method-item strong {
-      color: var(--gold);
-      font-family: var(--serif);
-      font-size: 42px;
-      line-height: 1;
-    }
-
-    .method-item h3 {
-      font-family: var(--serif);
-      font-size: 28px;
-      line-height: 1.24;
-      margin-bottom: 10px;
-    }
-
-    .method-item p {
-      color: rgba(255,255,255,.68);
-      font-size: 15px;
-    }
-
-    .process {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      background: var(--line-light);
-      border: 1px solid var(--line-light);
-    }
-
-    .process-step {
-      background: var(--paper);
-      min-height: 250px;
-      padding: 30px;
-      display: grid;
-      align-content: start;
-      gap: 18px;
-    }
-
-    .process-step span {
-      color: var(--red);
-      font-family: var(--serif);
-      font-size: 32px;
-      font-weight: 700;
-      line-height: 1;
-    }
-
-    .process-step h3 {
-      font-family: var(--serif);
-      font-size: 24px;
-      line-height: 1.3;
-    }
-
-    .process-step p {
-      color: var(--ink-3);
-      font-size: 15px;
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 16px;
-    }
-
-    .feature-photo,
-    .photo-tile {
-      position: relative;
-      overflow: hidden;
-      border-radius: 8px;
-      background: var(--ink-2);
-      color: var(--white);
-    }
-
-    .feature-photo {
-      min-height: 590px;
-    }
-
-    .photo-tile {
-      min-height: 287px;
-    }
-
-    .photo-stack {
-      display: grid;
-      gap: 16px;
-    }
-
-    .feature-photo img,
-    .photo-tile img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .45s ease;
-    }
-
-    .feature-photo:hover img,
-    .photo-tile:hover img {
-      transform: scale(1.035);
-    }
-
-    .photo-caption {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 26px;
-      background: linear-gradient(0deg, rgba(17,19,21,.78), rgba(17,19,21,0));
-    }
-
-    .photo-caption b {
-      display: block;
-      font-family: var(--serif);
-      font-size: 24px;
-      line-height: 1.3;
-    }
-
-    .photo-caption span {
-      display: block;
-      margin-top: 6px;
-      color: rgba(255,255,255,.72);
-      font-size: 14px;
-    }
-
-    .slogan-wall {
-      margin-top: 64px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .slogan-card {
-      min-height: 180px;
-      border-radius: 8px;
-      background: var(--white);
-      padding: 26px;
-      display: grid;
-      align-content: space-between;
-      border: 1px solid var(--line-light);
-    }
-
-    .slogan-card q {
-      quotes: none;
-      font-family: var(--serif);
-      font-size: 24px;
-      font-weight: 700;
-      line-height: 1.55;
-    }
-
-    .slogan-card small {
-      margin-top: 18px;
-      color: var(--ink-3);
-      font-size: 13px;
-    }
-
-    .forum-layout {
-      display: grid;
-      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-      gap: 56px;
-      align-items: center;
-    }
-
-    .forum-copy {
-      display: grid;
-      gap: 24px;
-    }
-
-    .forum-copy h2 {
-      font-family: var(--serif);
-      font-size: 50px;
-      line-height: 1.18;
-    }
-
-    .forum-copy p {
-      color: rgba(255,255,255,.74);
-      font-size: 17px;
-    }
-
-    .forum-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: rgba(255,255,255,.18);
-      border: 1px solid rgba(255,255,255,.18);
-    }
-
-    .forum-metrics div {
-      min-height: 118px;
-      padding: 22px;
-      background: var(--red-2);
-      display: grid;
-      align-content: center;
-      gap: 6px;
-    }
-
-    .forum-metrics b {
-      color: var(--gold);
-      font-family: var(--serif);
-      font-size: 32px;
-      line-height: 1;
-    }
-
-    .forum-metrics span {
-      color: rgba(255,255,255,.70);
-      font-size: 13px;
-    }
-
-    .forum-photo {
-      position: relative;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      min-height: 470px;
-    }
-
-    .forum-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .expert-cloud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .expert-pill {
-      min-height: 48px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 18px;
-      border: 1px solid var(--line-light);
-      border-radius: 999px;
-      background: rgba(255,255,255,.58);
-      font-size: 15px;
-    }
-
-    .expert-pill b {
-      font-weight: 700;
-    }
-
-    .expert-pill span {
-      color: var(--ink-3);
-      font-size: 13px;
-    }
-
-    .team-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .team-card {
-      min-height: 220px;
-      border: 1px solid var(--line-light);
-      border-radius: 8px;
-      background: rgba(255,255,255,.6);
-      padding: 28px;
-      display: grid;
-      gap: 10px;
-      align-content: start;
-    }
-
-    .team-card h3 {
-      font-family: var(--serif);
-      font-size: 28px;
-      line-height: 1.2;
-    }
-
-    .team-card .role {
-      color: var(--red);
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .team-card p {
-      color: var(--ink-3);
-      font-size: 14px;
-    }
-
-    .contact {
-      background: var(--ink);
-      color: var(--white);
-      padding-bottom: 0;
-    }
-
-    .contact-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(300px, 480px);
-      gap: 64px;
-      align-items: center;
-    }
-
-    .contact-copy h2 {
-      font-family: var(--serif);
-      font-size: 58px;
-      line-height: 1.18;
-      margin-bottom: 22px;
-    }
-
-    .contact-copy p {
-      color: rgba(255,255,255,.72);
-      font-size: 17px;
-    }
-
-    .contact-actions {
-      display: grid;
-      gap: 14px;
-    }
-
-    .contact-card {
-      min-height: 104px;
-      padding: 22px 24px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,.18);
-      background: rgba(255,255,255,.06);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 22px;
-      transition: transform .2s ease, background .2s ease;
-    }
-
-    .contact-card:hover,
-    .contact-card:focus-visible {
-      transform: translateX(4px);
-      background: rgba(255,255,255,.10);
-    }
-
-    .contact-card b {
-      display: block;
-      font-size: 19px;
-    }
-
-    .contact-card span {
-      color: rgba(255,255,255,.66);
-      font-size: 13px;
-    }
-
-    .contact-card strong {
-      color: var(--gold);
-      font-size: 22px;
-      white-space: nowrap;
-    }
-
-    footer {
-      margin-top: 100px;
-      border-top: 1px solid rgba(255,255,255,.14);
-      padding: 34px 0;
-      color: rgba(255,255,255,.64);
-      font-size: 13px;
-    }
-
-    .footer-inner {
-      width: min(1220px, 88vw);
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .footer-inner b {
-      color: var(--white);
-      font-weight: 600;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity .7s ease, transform .7s ease;
-    }
-
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .delay-1 {
-      transition-delay: .08s;
-    }
-
-    .delay-2 {
-      transition-delay: .16s;
-    }
-
-    .delay-3 {
-      transition-delay: .24s;
-    }
-
-    @media (max-width: 1080px) {
-      .hero-inner,
-      .belief-grid,
-      .method-layout,
-      .forum-layout,
-      .contact-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-panel {
-        max-width: 520px;
-      }
-
-      .hero h1 {
-        font-size: 82px;
-      }
-
-      .service-grid,
-      .team-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .process,
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .gallery {
-        grid-template-columns: 1fr;
-      }
-
-      .feature-photo {
-        min-height: 460px;
-      }
-
-      .method-sticky {
-        position: static;
-      }
-
-      .method-sticky img {
-        aspect-ratio: 16 / 9;
-      }
-    }
-
-    @media (max-width: 820px) {
-      .site-nav {
-        padding-left: 22px;
-        padding-right: 22px;
-      }
-
-      .nav-toggle {
-        display: inline-flex;
-      }
-
-      .nav-links {
-        position: fixed;
-        top: 70px;
-        left: 16px;
-        right: 16px;
-        display: grid;
-        gap: 0;
-        background: rgba(245,239,229,.98);
-        color: var(--ink);
-        border: 1px solid var(--line-light);
-        border-radius: 8px;
-        box-shadow: var(--shadow);
-        padding: 12px;
-        transform: translateY(-12px);
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity .2s ease, transform .2s ease;
-      }
-
-      body.menu-open .nav-links {
-        opacity: 1;
-        transform: translateY(0);
-        pointer-events: auto;
-      }
-
-      .nav-links a {
-        padding: 14px 12px;
-        border-bottom: 1px solid var(--line-light);
-      }
-
-      .nav-links a:last-child {
-        border-bottom: 0;
-      }
-
-      .nav-links a::after {
-        display: none;
-      }
-
-      .brand-text strong {
-        font-size: 16px;
-      }
-
-      .brand-text span {
-        display: none;
-      }
-
-      .hero {
-        min-height: 90svh;
-      }
-
-      .hero::before {
-        background:
-          linear-gradient(90deg, rgba(17,19,21,.88), rgba(17,19,21,.48)),
-          linear-gradient(0deg, rgba(17,19,21,.68), rgba(17,19,21,.10));
-      }
-
-      .hero-inner {
-        width: min(100% - 40px, 1220px);
-        padding-top: 116px;
-        padding-bottom: 46px;
-        gap: 40px;
-      }
-
-      .hero h1 {
-        font-size: 62px;
-      }
-
-      .hero-copy {
-        font-size: 16px;
-      }
-
-      .section {
-        padding: 78px 0;
-      }
-
-      .wrap,
-      .stats-grid,
-      .footer-inner {
-        width: min(100% - 40px, 1220px);
-      }
-
-      .section-head {
-        grid-template-columns: 1fr;
-        gap: 22px;
-        margin-bottom: 36px;
-      }
-
-      .section-title,
-      .forum-copy h2,
-      .contact-copy h2 {
-        font-size: 40px;
-      }
-
-      .lead {
-        font-size: 24px;
-      }
-
-      .three-good,
-      .service-grid,
-      .process,
-      .slogan-wall,
-      .team-grid,
-      .forum-metrics {
-        grid-template-columns: 1fr;
-      }
-
-      .method-item {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-
-      .photo-tile,
-      .feature-photo,
-      .forum-photo {
-        min-height: 340px;
-      }
-
-      .contact-card {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .contact-card strong {
-        font-size: 20px;
-      }
-    }
-
-    @media (max-width: 520px) {
-      body {
-        font-size: 15px;
-      }
-
-      .brand-mark {
-        width: 40px;
-        height: 40px;
-      }
-
-      .hero h1 {
-        font-size: 52px;
-      }
-
-      .hero-actions {
-        display: grid;
-        grid-template-columns: 1fr;
-      }
-
-      .btn {
-        width: 100%;
-      }
-
-      .stats-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .stat {
-        min-height: 120px;
-      }
-
-      .stat strong {
-        font-size: 36px;
-      }
-
-      .good-item,
-      .service-card,
-      .process-step,
-      .method-item,
-      .team-card {
-        padding: 24px;
-      }
-
-      .section-title,
-      .forum-copy h2,
-      .contact-copy h2 {
-        font-size: 34px;
-      }
-
-      .photo-caption b,
-      .slogan-card q {
-        font-size: 21px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition: none !important;
-      }
-
-      .reveal {
-        opacity: 1;
-        transform: none;
-      }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5a0a0a">
+  <meta name="description" content="问对教育智库（成都问对教育顾问有限公司）：以学校文化顶层设计为核心，提供调研诊断、办学理念、育人体系、学校符号、视觉应用与空间环境全系统服务。">
+  <title>问对教育智库｜为学校立魂 · 寻找就寻见</title>
+  <link rel="icon" href="assets/logo-red.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到主要内容</a>
+<a class="skip" href="index.html#main">跳到主要内容</a>
 
-  <nav class="site-nav" id="siteNav" aria-label="主导航">
-    <a class="brand" href="#top" aria-label="问对教育首页">
-      <span class="brand-mark" aria-hidden="true">
-        <img src="assets/logo-white.png" alt="">
-      </span>
-      <span class="brand-text">
-        <strong>问对教育</strong>
-        <span>Wendui Edu. Think Tank</span>
-      </span>
+<header class="header" id="top">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html#top" aria-label="问对教育智库首页">
+      <img src="assets/logo-white.png" alt="" class="brand-mark">
+      <span class="brand-text"><strong>问对教育智库</strong><small>学校文化顶层设计 · 全系统服务</small></span>
     </a>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="index.html#about">关于问对</a>
+      <a href="index.html#services">全系统服务</a>
+      <a href="index.html#showcase">全案展示</a>
+      <a href="index.html#cases">案例作品</a>
+      <a href="index.html#journey">发展历程</a>
+      <a href="index.html#training">研修品牌</a>
+      <a href="index.html#experts">专家智库</a>
+      <a href="index.html#team">核心团队</a>
+    </nav>
+    <a class="btn btn-gold header-cta" href="index.html#contact">项目咨询</a>
+    <button class="menu" id="menu" aria-controls="nav" aria-expanded="false" aria-label="打开导航"><span></span><span></span></button>
+  </div>
+</header>
 
-    <button class="nav-toggle" id="navToggle" type="button" aria-label="打开导航" aria-controls="navLinks" aria-expanded="false">
-      <span aria-hidden="true"></span>
-    </button>
+<main id="main">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="hero-kicker">问对教育智库 · 学校文化全系统服务</p>
+        <h1>为学校立魂</h1>
+        <p class="hero-sub">寻找就寻见 <span>SEEK, AND YE SHALL FIND</span></p>
+        <p class="hero-body">面向中小学、幼儿园、教育集团与区域教育部门，<br>把办学理念、育人体系、学校符号与校园空间连成一个整体。</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="index.html#services">了解全系统服务 <span aria-hidden="true">↗</span></a>
+          <a class="link-light" href="index.html#cases">浏览案例作品 →</a>
+        </div>
+      </div>
 
-    <div class="nav-links" id="navLinks">
-      <a href="#about">关于问对</a>
-      <a href="#services">核心服务</a>
-      <a href="#method">方法论</a>
-      <a href="#works">案例现场</a>
-      <a href="#forum">教育智库</a>
-      <a href="#contact">合作咨询</a>
+      <div class="orbit" aria-label="问对学校文化全系统服务构成">
+        <svg class="orbit-lines" viewBox="0 0 500 460" aria-hidden="true">
+          <circle cx="250" cy="230" r="170" />
+          <circle cx="250" cy="230" r="105" />
+        </svg>
+        <div class="orbit-core"><img src="assets/logo-white.png" alt="问对"><span>文化顶层</span></div>
+        <a class="node n1" href="index.html#services"><i>
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></i>调研诊断</a>
+        <a class="node n2" href="index.html#services"><i>
+          <svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5"/><path d="M6 21h12"/></svg></i>办学理念</a>
+        <a class="node n3" href="index.html#services"><i>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/></svg></i>育人体系</a>
+        <a class="node n4" href="index.html#services"><i>
+          <svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></i>学校符号</a>
+        <a class="node n5" href="index.html#services"><i>
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="m3 15 5-5 4 4 3-3 6 6"/></svg></i>视觉应用</a>
+        <a class="node n6" href="index.html#services"><i>
+          <svg viewBox="0 0 24 24"><path d="M3 21V10l9-6 9 6v11"/><path d="M9 21v-6h6v6"/></svg></i>空间环境</a>
+        <span class="chip c1">幼儿园</span><span class="chip c2">中小学</span><span class="chip c3">教育集团</span>
+        <span class="chip c4">教研院</span><span class="chip c5">教育局</span><span class="chip c6">文化商业</span>
+      </div>
     </div>
-  </nav>
+  </section>
 
-  <header class="hero" id="top">
-    <div class="hero-media" aria-hidden="true">
-      <img src="assets/hero-culture-cubes.jpg" alt="">
+  <!-- STATS -->
+  <section class="stats" aria-label="问对数据">
+    <div class="wrap stats-in">
+      <div><strong>2000<small>年</small></strong><span>从教育杂志出发</span></div>
+      <div><strong>180<small>期</small></strong><span>两份杂志 · 自编自发15年</span></div>
+      <div><strong>18<small>年</small></strong><span>教育品牌与文化全案经验</span></div>
+      <div><strong>近400<small>个</small></strong><span>累计服务案例</span></div>
+      <div><strong>60<small>+</small></strong><span>智库专家与跨界力量</span></div>
     </div>
-    <div class="hero-inner">
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>关于问对</h2><p>缘起一份教育杂志，走进课堂，最终扎根学校现场。</p></div>
+      </div>
+      <div class="about">
+        <div class="about-lead">
+          <p class="big">二十年来，问对团队秉持追求美好教育的初心，不断尝试用各种方式介入到教育的主战场——<em>学校</em>。</p>
+          <p>如今，问对肩负“为学校立魂”的使命担当：一方面，继续坚持以顶层设计为众多学校立魂；另一方面，激活办学基因，开拓实体办学和委托管理的新道路，用问对的方式在一个个具体可见的学校为师生赋能。</p>
+        </div>
+        <div class="pillars">
+          <article><span>01</span><h3>教育媒体</h3><p>《教师之友》《读写月报·新教育》两份杂志，发掘、培养、团聚了一大批中国教育变革的生力军。</p></article>
+          <article><span>02</span><h3>教师与校长研修</h3><p>“第一线教师研修班”与“第一线校长学校”，走出了一大批名师名校长。</p></article>
+          <article><span>03</span><h3>学校文化设计</h3><p>2007年开创学校文化顶层设计系统，2009年公司正式注册，为学校提供一揽子服务。</p></article>
+          <article><span>04</span><h3>学校治理实践</h3><p>2022年接手成都青苗国际学校委托管理，深入学校治理，反哺完善问对学校文化系统。</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="sec sec-tint" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>学校文化全系统服务</h2><p>从诊断到表达，从理念到落地，每一步都围绕学校自身的历史、现状与未来展开。</p></div>
+        <a class="more" href="index.html#contact">服务咨询 →</a>
+      </div>
+      <p class="svc-intro">学校的文化顶层是学校文化建设的<b>大脑</b>，是<b>发动机</b>，也是学校一切工作的<b>灵魂</b>。它必须建立在对学校的调研及诊断基础上，既符合现实需求，又能引领学校未来发展。</p>
+      <div class="svc-grid">
+        <article class="svc">
+          <div class="svc-top"><span class="svc-no">01</span><span class="svc-en">RESEARCH</span></div>
+          <h3>学校调研及诊断</h3>
+          <p>通过进校考察、访谈、问卷调查、工作坊等形式了解学校各方面情况，梳理形成核心理念提炼的关键凭借材料。</p>
+          <ul class="tags"><li>进校考察</li><li>深度访谈</li><li>问卷调查</li><li>工作坊</li></ul>
+        </article>
+        <article class="svc">
+          <div class="svc-top"><span class="svc-no">02</span><span class="svc-en">MIS</span></div>
+          <h3>办学理念系统</h3>
+          <p>确立办学理念、育人目标、发展目标、一训三风等，是育人体系建构的思想基础和指南针。</p>
+          <ul class="tags"><li>使命</li><li>愿景</li><li>价值观</li><li>一训三风</li></ul>
+        </article>
+        <article class="svc">
+          <div class="svc-top"><span class="svc-no">03</span><span class="svc-en">ECOSYSTEM</span></div>
+          <h3>育人体系建构</h3>
+          <p>理念体系的具体实践和落地。以育人为核心，从管理、课程、课堂、师资、环境、家校社等全方位赋能学生成长。</p>
+          <ul class="tags"><li>管理</li><li>课程</li><li>课堂</li><li>师资</li><li>环境</li><li>家校社</li></ul>
+        </article>
+        <article class="svc">
+          <div class="svc-top"><span class="svc-no">04</span><span class="svc-en">IDENTITY</span></div>
+          <h3>学校符号系统</h3>
+          <p>学校文化和品牌的外显标识：凝练理念的核心话语（办学宣言 / SLOGAN），以及 LOGO、基础规范与吉祥物。</p>
+          <ul class="tags"><li>办学宣言</li><li>LOGO</li><li>基础规范</li><li>吉祥物</li></ul>
+        </article>
+        <article class="svc">
+          <div class="svc-top"><span class="svc-no">05</span><span class="svc-en">VISUAL</span></div>
+          <h3>视觉应用设计</h3>
+          <p>与符号系统一脉相承，通过风格、意境、色彩、线条、场景形成极强识别力的应用系统，含基本应用与自选应用。</p>
+          <details>
+            <summary>查看 35 项基本应用</summary>
+            <dl class="deliver">
+              <dt>用品类</dt><dd>校徽 · 校旗 · 信纸 · 信封 · 工作证 · 访客证 · 胸牌 · 入学通知书 · 奖状 · 笔记本 · 学生成长册 · 手提袋 · 帆布袋 · 纸杯 · 马克杯 · 雨伞 · 书包 · 放学牌</dd>
+              <dt>标识导视类</dt><dd>班级 / 办公室 / 功能教室 / 卫生间 / 楼层标识牌 · 楼层导视牌 · 户外导视牌</dd>
+              <dt>安全提示类</dt><dd>消防柜 · 禁烟 · 安全提示牌 · 玻璃门安全提示贴</dd>
+              <dt>传播类</dt><dd>PPT 模板 · 宣传公告栏 · 宣传海报</dd>
+              <dt>服饰类</dt><dd>校服 · 丝巾 · 领带</dd>
+              <dt>自选定制</dt><dd>微信公众号风格 · 宣传册文集 · 文创礼品</dd>
+            </dl>
+          </details>
+        </article>
+        <article class="svc">
+          <div class="svc-top"><span class="svc-no">06</span><span class="svc-en">SPACE</span></div>
+          <h3>空间环境设计</h3>
+          <p>以主题景观、文化墙、装置艺术等方式物化理念，在满足功能的同时发挥润物无声的“环境育人”影响力。</p>
+          <details>
+            <summary>查看 8 个设计节点</summary>
+            <dl class="deliver">
+              <dt>整体</dt><dd>学校整体风格 · 访校参观动线 · 重要点位选取建议</dd>
+              <dt>节点</dt><dd>校门 · 理念墙 / 理念厅 · 教学楼外立面 · 廊道楼道 · 教室 · 功能室 · 户外景观</dd>
+              <dt>成果</dt><dd>主要节点效果图 + 文字说明</dd>
+            </dl>
+          </details>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWCASE -->
+  <section class="sec" id="showcase">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>全案展示</h2><p>一个项目，从理念到空间的完整呈现。</p></div>
+        <a class="more" href="index.html#cases">更多案例 →</a>
+      </div>
+      <div class="show">
+        <div class="show-img"><img src="assets/heyuan-campus.jpg" alt="石家庄市荷园路小学校园建筑" loading="lazy"><span class="badge">学校文化全案</span></div>
+        <div class="show-body">
+          <p class="show-en">Shijiazhuang Heyuan Road Primary School</p>
+          <h3>石家庄市荷园路小学</h3>
+          <p class="show-motto">博雅教育，朗润一生</p>
+          <dl class="mis">
+            <dt>育人目标</dt><dd>培养具有担当精神、广博学识和优雅气质的博雅少年</dd>
+            <dt>办学目标</dt><dd>办一所古典优雅、现代国际的书院式学校</dd>
+            <dt>教师发展</dt><dd>发展一支终身学习、优雅生活的博雅教师</dd>
+            <dt>校训</dt><dd>致广大，至优雅</dd>
+            <dt>一训三风</dt><dd>校风 博学、优雅 · 教风 博识、雅正 · 学风 博敏、雅行</dd>
+          </dl>
+          <p class="mis-sys">育人体系</p>
+          <ul class="tags tags-red"><li>书院治理为纲</li><li>博雅书院课程为核</li><li>从游课堂为本</li><li>博雅教师为芯</li><li>典雅场景为能</li><li>智能技术为用</li></ul>
+        </div>
+      </div>
+      <div class="strip">
+        <figure><img src="assets/cases/s58.jpg" alt="荷园路小学视觉应用：画册" loading="lazy"><figcaption>视觉应用</figcaption></figure>
+        <figure><img src="assets/cases/s60.jpg" alt="荷园路小学视觉应用：帆布袋" loading="lazy"><figcaption>文创用品</figcaption></figure>
+        <figure><img src="assets/cases/s64.jpg" alt="荷园路小学空间设计：校园外景" loading="lazy"><figcaption>校园空间</figcaption></figure>
+        <figure><img src="assets/cases/s68.jpg" alt="荷园路小学空间设计：阅读空间" loading="lazy"><figcaption>阅读空间</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section class="sec sec-tint" id="cases">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>案例作品</h2><p>覆盖中小学及幼儿园、教育集团、教研院、教育局、教培机构与文化商业空间。</p></div>
+      </div>
+      <div class="filters" role="tablist" aria-label="按类型筛选案例">
+        <button class="on" data-f="all">全部</button>
+        <button data-f="k">幼儿园</button>
+        <button data-f="p">小学</button>
+        <button data-f="m">中学</button>
+        <button data-f="g">教育集团 · 机构</button>
+      </div>
+      <div class="case-grid" id="case-grid">
+        <figure data-c="p"><img src="assets/cases/s81.jpg" alt="" loading="lazy"><figcaption><b>东汽小学</b><span>学校符号系统</span></figcaption></figure>
+        <figure data-c="p"><img src="assets/cases/s97.jpg" alt="" loading="lazy"><figcaption><b>小学案例</b><span>空间环境设计</span></figcaption></figure>
+        <figure data-c="k"><img src="assets/cases/s75.jpg" alt="" loading="lazy"><figcaption><b>幼儿园案例</b><span>视觉应用设计</span></figcaption></figure>
+        <figure data-c="p"><img src="assets/cases/s82.jpg" alt="" loading="lazy"><figcaption><b>石家庄市保利启新小学</b><span>学校符号系统</span></figcaption></figure>
+        <figure data-c="p"><img src="assets/cases/s94.jpg" alt="" loading="lazy"><figcaption><b>小学案例</b><span>户外主题景观</span></figcaption></figure>
+        <figure data-c="m"><img src="assets/cases/s125.jpg" alt="" loading="lazy"><figcaption><b>长阳中学</b><span>学校符号系统</span></figcaption></figure>
+        <figure data-c="k"><img src="assets/cases/s77.jpg" alt="" loading="lazy"><figcaption><b>幼儿园案例</b><span>文创用品</span></figcaption></figure>
+        <figure data-c="p"><img src="assets/cases/s83.jpg" alt="" loading="lazy"><figcaption><b>晋阳小学</b><span>学校符号系统</span></figcaption></figure>
+        <figure data-c="m"><img src="assets/cases/s128.jpg" alt="" loading="lazy"><figcaption><b>中学案例</b><span>空间环境设计</span></figcaption></figure>
+        <figure data-c="p"><img src="assets/cases/s107.jpg" alt="" loading="lazy"><figcaption><b>小学案例</b><span>文创礼品</span></figcaption></figure>
+        <figure data-c="m"><img src="assets/cases/s126.jpg" alt="" loading="lazy"><figcaption><b>文晖中学</b><span>学校符号系统</span></figcaption></figure>
+        <figure data-c="k"><img src="assets/cases/s79.jpg" alt="" loading="lazy"><figcaption><b>幼儿园案例</b><span>校门设计</span></figcaption></figure>
+        <figure data-c="p"><img src="assets/cases/s112.jpg" alt="" loading="lazy"><figcaption><b>小学案例</b><span>校旗应用</span></figcaption></figure>
+        <figure data-c="m"><img src="assets/cases/s133.jpg" alt="" loading="lazy"><figcaption><b>浏阳市新弘学校</b><span>学校符号系统</span></figcaption></figure>
+        <figure data-c="g"><img src="assets/cases/s148.jpg" alt="" loading="lazy"><figcaption><b>诸暨实验小学教育集团</b><span>集团品牌标识</span></figcaption></figure>
+        <figure data-c="p"><img src="assets/cases/s98.jpg" alt="" loading="lazy"><figcaption><b>小学案例</b><span>功能室设计</span></figcaption></figure>
+        <figure data-c="p"><img src="assets/cases/s113.jpg" alt="" loading="lazy"><figcaption><b>小学案例</b><span>雨伞应用</span></figcaption></figure>
+        <figure data-c="m"><img src="assets/cases/s135.jpg" alt="" loading="lazy"><figcaption><b>中学案例</b><span>体育空间</span></figcaption></figure>
+        <figure data-c="g"><img src="assets/cases/s151.jpg" alt="" loading="lazy"><figcaption><b>教培机构案例</b><span>品牌视觉应用</span></figcaption></figure>
+        <figure data-c="p"><img src="assets/cases/s118.jpg" alt="" loading="lazy"><figcaption><b>小学案例</b><span>阶梯阅读空间</span></figcaption></figure>
+      </div>
+      <p class="case-note">以上作品选自《问对发展简介 2026》，如需完整案例集，欢迎联系问对。</p>
+    </div>
+  </section>
+
+  <!-- BELIEF -->
+  <section class="belief">
+    <div class="wrap belief-in">
+      <img src="assets/logo-white.png" alt="" class="belief-mark">
       <div>
-        <div class="eyebrow reveal">为学校立魂 · 让设计落地</div>
-        <h1 class="reveal delay-1">问对教育</h1>
-        <p class="hero-copy reveal delay-2">
-          从教育媒体、教师研修到学校文化顶层设计与办学咨询，问对教育智库以系统设计助推中国学校文化生态改善，让每一所学校成为<strong>好品位、好品质、好品牌</strong>的三好学校。
-        </p>
-        <div class="hero-actions reveal delay-3">
-          <a class="btn btn-primary" href="#services">查看服务体系</a>
-          <a class="btn btn-ghost" href="#contact">预约合作咨询</a>
-        </div>
+        <p class="belief-k">我们的工作就是“寻找”</p>
+        <p class="belief-txt">通过大创意和一系列小创意，找到解决学校文化建设诸多问题的钥匙，并从千万话语中找到最贴切的、单单属于你的核心话语。</p>
+        <blockquote>之所以能够“寻见”，是因为我们<br><span>相信话语的力量</span><span>相信专业的力量</span><span>相信结构的力量</span></blockquote>
       </div>
-
-      <aside class="hero-panel reveal delay-2" aria-label="品牌信条">
-        <img src="assets/logo-white.png" alt="问对教育 Wendui Edu. Think Tank">
-        <p>Seek, and Ye Shall Find · 寻找就寻见</p>
-        <div class="hero-note">
-          <b>问</b>
-          <span>把学校最根本的问题问出来，把真正属于这所学校的答案找回来。</span>
-        </div>
-      </aside>
     </div>
-  </header>
+  </section>
 
-  <main id="main">
-    <section class="stats-band" aria-label="问对教育数据">
-      <div class="stats-grid">
-        <div class="stat reveal">
-          <strong data-count="25">25+</strong>
-          <span>年教育设计与学校文化探索</span>
-        </div>
-        <div class="stat reveal delay-1">
-          <strong data-count="1000">1,000+</strong>
-          <span>余所学校深度对话与研究</span>
-        </div>
-        <div class="stat reveal delay-2">
-          <strong data-count="400">400+</strong>
-          <span>近 400 个文化与品牌服务案例</span>
-        </div>
-        <div class="stat reveal delay-3">
-          <strong data-count="20">20+</strong>
-          <span>多个省市自治区服务足迹</span>
-        </div>
+  <!-- JOURNEY -->
+  <section class="sec" id="journey">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>发展历程</h2><p>问对的路径始终围绕教育中的真问题展开。</p></div>
+        <div class="scroll-btns"><button data-dir="-1" aria-label="向左">←</button><button data-dir="1" aria-label="向右">→</button></div>
       </div>
-    </section>
+      <ol class="timeline" id="timeline">
+        <li><b>2000</b><span>媒体</span><p>创始人李玉龙加盟四川省教育厅机关刊物《教师之友》，开辟教育杂志新天地。</p></li>
+        <li><b>2004</b><span>研修</span><p>“第一线教师研修班”黄埔一期于宝应开班。</p></li>
+        <li><b>2005</b><span>平台</span><p>创办“第一线教育网”，为一线教师搭建网上言说的公共平台。</p></li>
+        <li><b>2006</b><span>培训</span><p>在成都、石家庄、杭州等地铺开“问对”式在地“原课堂”教师培训。</p></li>
+        <li class="key"><b>2007</b><span>设计</span><p>开创全新的学校文化顶层设计系统，为学校立魂。</p></li>
+        <li><b>2008</b><span>媒体</span><p>新教育实验核心刊物《读写月报·新教育》创刊，死磕中国教育真问题。</p></li>
+        <li class="key"><b>2009</b><span>公司</span><p>成都问对教育顾问有限公司正式注册。</p></li>
+        <li><b>2011</b><span>研修</span><p>“第一线校长学校”黄埔一期于苏州开班。</p></li>
+        <li><b>2013</b><span>实践</span><p>开办“问对学堂”，实践以能力编组课程教学的理念。</p></li>
+        <li><b>2014</b><span>研修</span><p>首期全国专题研修营“儿童文学专题研修营”开班。</p></li>
+        <li><b>2015</b><span>研修</span><p>“批判性思维专题研修营”开班。</p></li>
+        <li><b>2017</b><span>年会</span><p>创办“创变者”年会，每年在成都聚焦教育创新。</p></li>
+        <li><b>2019</b><span>品牌</span><p>深耕学校（企业）品牌建设，为学校进化发展赋能。</p></li>
+        <li><b>2022</b><span>办学</span><p>接手成都青苗国际学校委托管理，深入学校治理。</p></li>
+        <li class="key"><b>2024</b><span>行业</span><p>举办第一届学校文化创新问对，明确提出学校文化战略的力量。</p></li>
+      </ol>
+    </div>
+  </section>
 
-    <section class="section section-light" id="about">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <div class="section-kicker">ABOUT WENDUI</div>
-            <h2 class="section-title">我们的工作，是找到一所学校真正的灵魂。</h2>
-          </div>
-          <p class="section-intro">问对不把学校文化理解为墙面装饰，而把它看作一所学校的战略罗盘、育人装置、传播系统与日常场景。</p>
-        </div>
-
-        <div class="belief-grid">
-          <div class="belief-copy reveal">
-            <p class="lead">
-              一所学校的文化顶层，决定它的<em>品位、品质与品牌</em>。好的设计不是把词写漂亮，而是让组织因此看见方向，让师生因此获得力量。
-            </p>
-            <p class="body-text">问对教育智库创立于成都，长期为体制内外学校、教育服务机构、教育企业、教育综合体提供高品质教育设计服务。我们从调研诊断出发，和学校管理者、教师、学生共同梳理使命、愿景、价值观、育人目标与传播符号。</p>
-            <p class="body-text">真正有效的文化建设，需要能解释学校从哪里来、要到哪里去，也需要能落在课程、空间、制度、活动、品牌传播和教师发展的一件件具体事里。</p>
-          </div>
-
-          <div class="principles reveal delay-1">
-            <article class="principle">
-              <small>MISSION</small>
-              <strong>助推中国学校文化生态改善</strong>
-            </article>
-            <article class="principle">
-              <small>VISION</small>
-              <strong>每个设计都成就一所好学校</strong>
-            </article>
-            <article class="principle">
-              <small>VALUES</small>
-              <strong>聚焦人本 · 秉持真诚 · 死磕专业 · 引领需求</strong>
-            </article>
-          </div>
-        </div>
-
-        <div class="three-good">
-          <article class="good-item reveal">
-            <b>好品位</b>
-            <p>确立一套高屋建瓴的理念体系，回答学校为什么存在、未来要办成什么样、共同坚守什么。</p>
-          </article>
-          <article class="good-item reveal delay-1">
-            <b>好品质</b>
-            <p>建构一套高效赋能的育人体系，把使命、愿景与价值观落到治理、课程、教师发展和学生成长。</p>
-          </article>
-          <article class="good-item reveal delay-2">
-            <b>好品牌</b>
-            <p>建设高能传播的符号体系和空间场景，让学校被看见、被理解，也被师生日复一日地体验。</p>
-          </article>
-        </div>
+  <!-- TRAINING -->
+  <section class="sec sec-tint" id="training">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>研修品牌</h2><p>二十年持续陪伴一线教师与校长成长。</p></div>
       </div>
-    </section>
-
-    <section class="section" id="services">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <div class="section-kicker">CORE SERVICES</div>
-            <h2 class="section-title">从文化顶层到空间落地，一套完整的学校发展服务。</h2>
-          </div>
-          <p class="section-intro">问对的服务不是单点交付，而是把理念、育人、符号、空间、传播和运营串成系统。</p>
-        </div>
-
-        <div class="service-grid">
-          <article class="service-card reveal">
-            <span class="service-index">01</span>
-            <div>
-              <h3>学校文化设计</h3>
-              <p>为学校建立可阐释、可传播、可执行的文化顶层。</p>
-            </div>
-            <ul>
-              <li>调研诊断与学校文化工作坊</li>
-              <li>理念体系：使命、愿景、价值观、育人目标</li>
-              <li>育人体系：德育、课程、治理、教师发展</li>
-              <li>符号体系：Slogan、Logo、IP 吉祥物</li>
-              <li>空间体系与校园文化落地</li>
-            </ul>
-          </article>
-
-          <article class="service-card reveal delay-1">
-            <span class="service-index">02</span>
-            <div>
-              <h3>教育品牌</h3>
-              <p>从识别系统到传播内容，放大学校独特的教育价值。</p>
-            </div>
-            <ul>
-              <li>视觉应用系统与导视系统设计</li>
-              <li>学校文创、服装、礼品与活动物料</li>
-              <li>校长 IP 与新媒体路线设计</li>
-              <li>学校宣传片、公众号与年度传播策划</li>
-              <li>品牌发布、招生传播与公众沟通</li>
-            </ul>
-          </article>
-
-          <article class="service-card reveal delay-2">
-            <span class="service-index">03</span>
-            <div>
-              <h3>办学咨询</h3>
-              <p>把文化战略转化为管理行动和真实的学校改进。</p>
-            </div>
-            <ul>
-              <li>学校发展规划与战略目标管理</li>
-              <li>管理者文化领导力提升</li>
-              <li>教师培训与团队文化建设</li>
-              <li>教育活动策划与仪式系统设计</li>
-              <li>学校评估、委托管理与陪跑顾问</li>
-            </ul>
-          </article>
-        </div>
+      <div class="train-grid">
+        <article class="train">
+          <p class="train-y">since 2004</p>
+          <h3>第一线教师研修班</h3>
+          <p class="train-motto">激活生命状态 · 提振教育精神 · 完善知识结构 · 修炼教育智慧</p>
+          <p>逐年汇聚一大批全国最有思想的中小学教师，走出了一大批名师名校长。</p>
+          <ul class="sessions"><li><b>2004</b>风起宝应</li><li><b>2005</b>铸剑新都</li><li><b>2006</b>击水洞庭</li><li><b>2009</b>劲歌草堂</li><li><b>2011</b>扬名无锡</li><li><b>2012</b>指点狮山</li><li><b>2014</b>与人同辉</li><li><b>2015</b>壮游永嘉</li><li><b>2016</b>啸傲龙泉</li><li><b>2017</b>问道姑苏</li><li><b>2018</b>溯源天府</li><li><b>2019</b>惊悦大理</li><li><b>2021</b>重回锦官</li></ul>
+        </article>
+        <article class="train">
+          <p class="train-y">since 2011</p>
+          <h3>第一线校长学校</h3>
+          <p class="train-motto">激越教育情怀 · 升扬办学境界 · 拓辟办学理路 · 熔炼管理智慧</p>
+          <p>每年一次，聚集和造就了一批有梦想的校长。</p>
+          <ul class="sessions"><li><b>2011</b>起航苏州</li><li><b>2012</b>啸聚成都</li><li><b>2014</b>舌战光亚</li><li><b>2015</b>荟萃杭州</li><li><b>2016</b>直捣黄龙</li><li><b>2017</b>亮剑苏州</li><li><b>2018</b>探路锦官</li><li><b>2019</b>再聚蓉城</li><li><b>2021</b>苍南拿云</li></ul>
+        </article>
+        <article class="train train-dark">
+          <p class="train-y">2000 — 2015</p>
+          <h3>两份教育杂志</h3>
+          <p class="train-motto">《教师之友》 · 《读写月报·新教育》</p>
+          <p>自编、自发 15 年，共出版 180 期。“反思‘那一代’”专题开启了自1997年语文大讨论以来规模最大、最深刻的教育思想大讨论。</p>
+          <div class="mag-num"><strong>180</strong><span>期</span></div>
+        </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section section-dark" id="method">
-      <div class="wrap">
-        <div class="method-layout">
-          <div class="method-sticky reveal">
-            <div class="section-kicker">METHODOLOGY</div>
-            <h2 class="section-title">问对学校文化顶层设计方法论</h2>
-            <p class="section-intro" style="margin: 22px 0 30px;">从“学校文化”走向“学校办学顶层规划与设计”，让理念能够进入组织、课程、空间和人的成长。</p>
-            <img src="assets/forum-strategy-installation.jpg" alt="学校文化创新问对现场的战略装置">
-          </div>
-
-          <div class="method-list">
-            <article class="method-item reveal">
-              <strong>01</strong>
-              <div>
-                <h3>高屋建瓴的理念体系</h3>
-                <p>确立学校使命、愿景、价值观、学生成长目标和教师发展目标。它是学校的战略罗盘，也是所有管理行动的基础设施。</p>
-              </div>
-            </article>
-            <article class="method-item reveal delay-1">
-              <strong>02</strong>
-              <div>
-                <h3>高效赋能的育人体系</h3>
-                <p>把理念落到治理、课程教学、教师发展、学生成长、校家社共育和空间规划，形成学校高水平运转的动能装置。</p>
-              </div>
-            </article>
-            <article class="method-item reveal delay-2">
-              <strong>03</strong>
-              <div>
-                <h3>高能传播的符号体系</h3>
-                <p>用核心话语、视觉标识、IP 形象和传播系统，把学校的价值主张变成易理解、易记忆、可演绎的公共表达。</p>
-              </div>
-            </article>
-            <article class="method-item reveal delay-3">
-              <strong>04</strong>
-              <div>
-                <h3>高适应性的空间场景</h3>
-                <p>优先把钱花在离学生最近的地方，区分速赢项目、战略项目与长效项目，让空间支撑学校战略，也让师生每天感受到改变。</p>
-              </div>
-            </article>
-          </div>
-        </div>
+  <!-- EXPERTS -->
+  <section class="sec" id="experts">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>专家智库</h2><p>通过杂志、培训、学校顶层设计、区域教育评估，凝聚了一大批中国教育先锋和跨界专家力量。</p></div>
+        <button class="more" id="expert-toggle" aria-expanded="false">查看全部 →</button>
       </div>
-    </section>
+      <ul class="experts" id="experts-list"></ul>
+    </div>
+  </section>
 
-    <section class="section section-light">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <div class="section-kicker">WORKFLOW</div>
-            <h2 class="section-title">从一次提问，到一所学校的持续改变。</h2>
-          </div>
-          <p class="section-intro">每个项目都从真实处境出发，既看见理想，也处理现实的局限。</p>
-        </div>
-
-        <div class="process">
-          <article class="process-step reveal">
-            <span>1</span>
-            <h3>调研诊断</h3>
-            <p>实地考察、访谈、问卷、资料研究，厘清学校历史基因、现实问题和未来诉求。</p>
-          </article>
-          <article class="process-step reveal delay-1">
-            <span>2</span>
-            <h3>共创工作坊</h3>
-            <p>让管理者、骨干教师和关键参与者共同进入价值澄清，形成真实认同。</p>
-          </article>
-          <article class="process-step reveal delay-2">
-            <span>3</span>
-            <h3>系统设计</h3>
-            <p>完成理念、育人、符号、视觉应用与空间策略，形成可执行的系统方案。</p>
-          </article>
-          <article class="process-step reveal delay-3">
-            <span>4</span>
-            <h3>落地陪跑</h3>
-            <p>围绕空间、课程、传播、制度和活动持续迭代，让文化真正进入学校日常。</p>
-          </article>
-        </div>
+  <!-- TEAM -->
+  <section class="sec sec-tint" id="team">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>核心团队</h2><p>“为学校立魂”的团队核心成员，跨越教育研究、学校治理、视觉与空间设计。</p></div>
       </div>
-    </section>
-
-    <section class="section" id="works">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <div class="section-kicker">SELECTED WORKS</div>
-            <h2 class="section-title">案例不是作品集，而是一所所学校的真实生长。</h2>
-          </div>
-          <p class="section-intro">从校徽升级、核心话语、课程空间，到论坛策展与教育场景营造，问对把设计放在真实教育现场里验证。</p>
-        </div>
-
-        <div class="gallery">
-          <article class="feature-photo reveal">
-            <img src="assets/design-wall.jpg" alt="第二届学校文化创新问对的设计墙现场">
-            <div class="photo-caption">
-              <b>设计不是装饰，是一次重新提问</b>
-              <span>第二届学校文化创新问对 · 设计的力量</span>
-            </div>
-          </article>
-          <div class="photo-stack">
-            <article class="photo-tile reveal delay-1">
-              <img src="assets/design-booth.jpg" alt="教育设计展台现场">
-              <div class="photo-caption">
-                <b>把抽象理念变成可进入的场景</b>
-                <span>展陈、活动与学校文化空间</span>
-              </div>
-            </article>
-            <article class="photo-tile reveal delay-2">
-              <img src="assets/case-huhaitang.jpg" alt="学校视觉应用设计案例">
-              <div class="photo-caption">
-                <b>一套符号系统，进入学校日常</b>
-                <span>视觉应用 · 导视 · 用品 · 传播</span>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <div class="slogan-wall">
-          <article class="slogan-card reveal">
-            <q>见山 见水 见未来</q>
-            <small>中南大学第一附属小学 · 核心话语</small>
-          </article>
-          <article class="slogan-card reveal delay-1">
-            <q>打开更美的世界</q>
-            <small>成都市新都区锦门小学 · 核心话语</small>
-          </article>
-          <article class="slogan-card reveal delay-2">
-            <q>每一天都是新的</q>
-            <small>龙港实验小学 · 核心话语</small>
-          </article>
-          <article class="slogan-card reveal">
-            <q>你生而有翼</q>
-            <small>简阳市射洪坝解放学校 · 核心话语</small>
-          </article>
-          <article class="slogan-card reveal delay-1">
-            <q>一直一直朝前走</q>
-            <small>衡阳市第二实验幼儿园 · 核心话语</small>
-          </article>
-          <article class="slogan-card reveal delay-2">
-            <q>连接无限可能</q>
-            <small>双流实小外国语学校 · 核心话语</small>
-          </article>
-        </div>
+      <div class="team-grid">
+        <article class="member"><span class="avatar">李</span><h3>李玉龙</h3><p class="role">问对教育创始人</p><p>中国教育媒体风云人物，《教师之友》《读写月报·新教育》主编，链接体制内外顶级教育专家、名校、名师资源。</p></article>
+        <article class="member"><span class="avatar">卢</span><h3>卢志文</h3><p class="role">翔宇教育集团总校长</p><p>中国教育学会管理分会理事，新教育研究院名誉院长，新教育基金会理事长，温州民办教育研究院院长。</p></article>
+        <article class="member"><span class="avatar">李</span><h3>李勇</h3><p class="role">问对教育智库理事长</p><p>新学年教育集团副总校长，全国教育创新先进个人，四川省优秀教育工作者，多所学校创校校长。</p></article>
+        <article class="member"><span class="avatar">许</span><h3>许薇</h3><p class="role">问对学校运营总监</p><p>成都市龙泉驿区青苗学校书记、校长，曾任锦里小学校长，全国教育科研杰出校长。</p></article>
+        <article class="member"><span class="avatar">卢</span><h3>卢浩</h3><p class="role">问对设计总监 · 学校视觉美学专家</p><p>原《四川日报》《成都晚报》美术副总监，《门里》杂志艺术总监，作品获全国城市出版社优秀图书一等奖。</p></article>
+        <article class="member"><span class="avatar">徐</span><h3>徐慧</h3><p class="role">学校顶层设计专家 · 人才培养专家</p><p>四川大学硕士，原成都实验小学教师发展学校站点负责人，原锦江区人才交流中心主任。</p></article>
+        <article class="member"><span class="avatar">钟</span><h3>钟志远</h3><p class="role">问对空间设计总监 · 学校场景美学专家</p><p>曾任中铁二局装饰工程有限公司首席设计师，深耕空间创设 20 余年。</p></article>
+        <article class="member"><span class="avatar">刘</span><h3>刘东辉</h3><p class="role">问对平面设计总监 · 活动策划专家</p><p>曾任职于青海省科技信息研究所、青海电视台驻科技厅记者站，负责品牌广告设计与推广。</p></article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section section-red" id="forum">
-      <div class="wrap">
-        <div class="forum-layout">
-          <div class="forum-copy reveal">
-            <div class="section-kicker">WENDUI THINK TANK</div>
-            <h2>学校文化创新问对，是问对持续发起的教育思想现场。</h2>
-            <p>2024 年，我们相聚成都，首启“战略的力量”。2025 年，以“文化顶层 · 设计的力量”为题，继续锚方向、立标准、定量规。问对希望让校长、教育家、建筑师、设计师和一线学校在真实问题中彼此照见。</p>
-            <div class="forum-metrics" aria-label="创新问对">
-              <div>
-                <b>2024</b>
-                <span>第一届 · 战略的力量</span>
-              </div>
-              <div>
-                <b>2025</b>
-                <span>第二届 · 设计的力量</span>
-              </div>
-              <div>
-                <b>2026</b>
-                <span>第三届 · 治理与未来</span>
-              </div>
-            </div>
-          </div>
-          <div class="forum-photo reveal delay-1">
-            <img src="assets/forum-speaker.jpg" alt="学校文化创新问对专家报告现场">
-          </div>
-        </div>
+  <!-- WHY -->
+  <section class="sec" id="why">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>为什么选择问对</h2><p>站在教育与设计之间。</p></div></div>
+      <div class="why">
+        <div><span>比传统教育专家</span><strong>更懂</strong><p>策划 · 创意 · 设计 · 落地呈现</p></div>
+        <div class="why-x" aria-hidden="true">×</div>
+        <div><span>比市场品牌服务商、广告公司</span><strong>更懂</strong><p>教育 · 学校 · 校长</p></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section section-light">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <div class="section-kicker">EXPERT NETWORK</div>
-            <h2 class="section-title">链接教育先锋，也链接跨界专业力量。</h2>
-          </div>
-          <p class="section-intro">问对通过杂志、培训、校长学校、学校顶层设计与区域教育评估，凝聚了体制内外的教育专家、校长、设计师与研究者。</p>
-        </div>
-
-        <div class="expert-cloud reveal">
-          <span class="expert-pill"><b>李希贵</b><span>教育家</span></span>
-          <span class="expert-pill"><b>卢志文</b><span>翔宇教育集团总校长</span></span>
-          <span class="expert-pill"><b>程红兵</b><span>教育专家</span></span>
-          <span class="expert-pill"><b>魏勇</b><span>教育学者</span></span>
-          <span class="expert-pill"><b>姚敏</b><span>教育实践者</span></span>
-          <span class="expert-pill"><b>唐菲比</b><span>学校文化顶层设计</span></span>
-          <span class="expert-pill"><b>卢浩</b><span>学校视觉美学</span></span>
-          <span class="expert-pill"><b>钟志远</b><span>学校场景美学</span></span>
-          <span class="expert-pill"><b>李勇</b><span>问对教育智库理事长</span></span>
-          <span class="expert-pill"><b>许薇</b><span>学校运营</span></span>
-          <span class="expert-pill"><b>徐慧</b><span>学校顶层设计</span></span>
-          <span class="expert-pill"><b>刘东辉</b><span>品牌广告设计</span></span>
-        </div>
-
-        <div class="team-grid" style="margin-top: 52px;">
-          <article class="team-card reveal">
-            <h3>李玉龙</h3>
-            <div class="role">问对教育创始人</div>
-            <p>中国教育媒体风云人物，《教师之友》《读写月报 · 新教育》主编，长期链接教育专家、名校与名师资源。</p>
-          </article>
-          <article class="team-card reveal delay-1">
-            <h3>唐菲比</h3>
-            <div class="role">问对教育设计总监</div>
-            <p>学校文化顶层设计专家、教育品牌专家，“问对教育”微信公众号主编，原《齐鲁晚报》记者。</p>
-          </article>
-          <article class="team-card reveal delay-2">
-            <h3>卢浩</h3>
-            <div class="role">问对设计总监</div>
-            <p>学校视觉美学专家，原《四川日报》《成都晚报》美术副总监，长期主导学校品牌视觉与出版设计。</p>
-          </article>
-        </div>
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-in">
+      <div>
+        <h2>从一个真实问题，<br>开始一次对话。</h2>
+        <p>如果你正在思考学校文化、育人体系、教育品牌或校园空间，欢迎关注问对官方账号，与我们取得联系。</p>
+        <p class="contact-co">成都问对教育顾问有限公司<span>WENDUI EDUCATION THINK TANK</span></p>
       </div>
-    </section>
-
-    <section class="section contact" id="contact">
-      <div class="wrap contact-layout">
-        <div class="contact-copy reveal">
-          <div class="section-kicker">CONTACT</div>
-          <h2>让我们一起，为你的学校寻见答案。</h2>
-          <p>学校文化设计 · 教育品牌 · 办学咨询 · 空间场景 · 学校文化工作坊。欢迎致电，与问对开启一次真正的对话。</p>
-        </div>
-
-        <div class="contact-actions">
-          <a class="contact-card reveal delay-1" href="tel:13008169680">
-            <span><b>唐老师</b><span>合作咨询</span></span>
-            <strong>130 0816 9680</strong>
-          </a>
-          <a class="contact-card reveal delay-2" href="tel:15528799970">
-            <span><b>卢老师</b><span>合作咨询</span></span>
-            <strong>155 2879 9970</strong>
-          </a>
-        </div>
+      <div class="qrs">
+        <figure><img src="assets/qr-wechat.png" alt="问对微信公众号二维码"><figcaption>微信公众号</figcaption></figure>
+        <figure><img src="assets/qr-channels.png" alt="问对微信视频号二维码"><figcaption>微信视频号</figcaption></figure>
+        <figure><img src="assets/qr-douyin.png" alt="问对抖音号二维码"><figcaption>抖音视频号</figcaption></figure>
       </div>
+    </div>
+  </section>
+</main>
 
-      <footer>
-        <div class="footer-inner">
-          <div><b>成都问对教育顾问有限公司</b> · WENDUI EDUCATION THINK TANK</div>
-          <div>Seek, and Ye Shall Find · 寻找就寻见</div>
-        </div>
-      </footer>
-    </section>
-  </main>
-
-  <script>
-    const nav = document.getElementById("siteNav");
-    const navToggle = document.getElementById("navToggle");
-    const navLinks = document.getElementById("navLinks");
-    const brandMarkImage = document.querySelector(".brand-mark img");
-
-    function syncNav() {
-      const scrolled = window.scrollY > 28;
-      nav.classList.toggle("is-scrolled", scrolled);
-      brandMarkImage.src = scrolled ? "assets/logo-gray.png" : "assets/logo-white.png";
-    }
-
-    syncNav();
-    window.addEventListener("scroll", syncNav, { passive: true });
-
-    navToggle.addEventListener("click", () => {
-      const open = document.body.classList.toggle("menu-open");
-      navToggle.setAttribute("aria-expanded", String(open));
-      navToggle.setAttribute("aria-label", open ? "关闭导航" : "打开导航");
-    });
-
-    navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        document.body.classList.remove("menu-open");
-        navToggle.setAttribute("aria-expanded", "false");
-        navToggle.setAttribute("aria-label", "打开导航");
-      });
-    });
-
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.14 });
-
-    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
-
-    const countObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        const end = Number(el.dataset.count);
-        const start = performance.now();
-        const duration = 1300;
-
-        function tick(now) {
-          const progress = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = Math.round(end * eased).toLocaleString("zh-CN") + "+";
-          if (progress < 1) requestAnimationFrame(tick);
-        }
-
-        requestAnimationFrame(tick);
-        countObserver.unobserve(el);
-      });
-    }, { threshold: 0.45 });
-
-    document.querySelectorAll("[data-count]").forEach((el) => countObserver.observe(el));
-  </script>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand">
+      <img src="assets/logo-white.png" alt="">
+      <p>连接教育思想、专业研究与设计表达，<br>为学校立魂，陪伴学校发展。</p>
+    </div>
+    <div><h4>服务</h4><a href="index.html#services">学校文化顶层设计</a><a href="index.html#services">视觉应用设计</a><a href="index.html#services">空间环境设计</a></div>
+    <div><h4>了解问对</h4><a href="index.html#about">关于问对</a><a href="index.html#journey">发展历程</a><a href="index.html#team">核心团队</a></div>
+    <div><h4>交流合作</h4><a href="index.html#contact">项目咨询</a><a href="index.html#training">研修品牌</a><a href="index.html#experts">专家智库</a></div>
+  </div>
+  <div class="wrap footer-bottom"><span>© 2026 成都问对教育顾问有限公司</span><span>寻找就寻见 · SEEK, AND YE SHALL FIND</span></div>
+</footer>
 </body>
 </html>
